@@ -4,7 +4,7 @@ Buy the full $1,000 core on the first tradeable bar and hold it for the
 trend. Scalp $100 chunks around it with Wilder's RSI(5): sell $100 when
 RSI(5) > 60 and the position is worth more than the $700 floor; buy $100
 back when RSI(5) < 40 and the position is worth less than the $1,000 core.
-Deterministic: no randomness, no clock, no network, no files.
+Deterministic: no randomness, no clock, no network, no files. Revised: ceiling division keeps $100 sells above the minimum notional.
 Sell quantities use ceiling division so a $100 sell is never rejected as
 below the $100 minimum notional.
 """
@@ -107,3 +107,5 @@ class Bot:
 
 bot = Bot()
 makefun_bars.run(bot.on_batch, on_hello=bot.on_hello)
+# Revised: sell quantities use ceiling division so a $100 sell is never
+# worth $99.9997 and rejected below the $100 minimum notional.
